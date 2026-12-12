@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Enoch Daniel Kanwai — NOC Engineer in Abuja, Nigeria. Multi-site ISP operations with Zabbix, UISP and UniFi, BGP/OSPF routing, GPON provisioning, and a security operations background.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0f1c">
+<title>Enoch Daniel Kanwai · NOC Engineer</title>
+<!--
+  Networking portfolio — single-file static page (HTML + CSS + JS, no build step, no external dependencies).
+
+  HOW TO KEEP IT CURRENT:
+  1. Content is filled in from the resume (Sept 2026). Update the experience cards in
+     <section id="projects"> and the education & training log in <section id="learning"> as things change.
+  2. The "Next / Later" roadmap cards at the bottom of the learning section are suggested goals — edit freely.
+  3. Colors and fonts live in the :root block at the top of the <style> tag.
+-->
+<style>
+:root{
+  --bg:#0a0f1c;
+  --card:#101a30;
+  --border:rgba(148,163,184,.16);
+  --text:#dce5f2;
+  --muted:#8ea3c0;
+  --accent:#22d3ee;
+  --accent-soft:rgba(34,211,238,.12);
+  --green:#34d399;
+  --amber:#fbbf24;
+  --radius:14px;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:1rem;
+  color:var(--text);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(60rem 32rem at 85% -10%,rgba(34,211,238,.08),transparent 60%),
+    radial-gradient(50rem 26rem at -10% 25%,rgba(52,211,153,.055),transparent 60%),
+    linear-gradient(rgba(148,163,184,.045) 1px,transparent 1px) 0 0/44px 44px,
+    linear-gradient(90deg,rgba(148,163,184,.045) 1px,transparent 1px) 0 0/44px 44px,
+    var(--bg);
+  background-attachment:fixed;
+}
+img,svg,video,canvas,iframe{max-width:100%}
+::selection{background:rgba(34,211,238,.35)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;z-index:100;background:var(--accent);color:#03242c;font-weight:700;padding:.55rem .95rem;text-decoration:none;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+.container{max-width:1080px;margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
+main section{padding-block:clamp(3.2rem,8vw,5.5rem)}
+h1,h2,h3,h4{line-height:1.18;letter-spacing:-.01em;margin:0}
+p{margin:0 0 1rem}
+p:last-child{margin-bottom:0}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(10,15,28,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.site-header.scrolled{border-bottom-color:var(--border);box-shadow:0 10px 30px rgba(2,6,23,.5)}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.55rem;font-family:var(--mono);font-weight:700;font-size:1.02rem;color:var(--text);text-decoration:none}
+.brand .dot{width:.55em;height:.55em;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.site-nav{display:flex;align-items:center}
+.nav-links{display:flex;gap:.3rem;list-style:none;margin:0;padding:0}
+.nav-links a{display:block;font-family:var(--mono);font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:.45rem .7rem;border-radius:8px;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--text);background:rgba(148,163,184,.09)}
+.nav-links a[aria-current="true"]{color:var(--accent);background:var(--accent-soft)}
+.nav-toggle{display:none;flex-direction:column;justify-content:center;align-items:center;gap:4px;width:2.7rem;height:2.7rem;background:transparent;border:1px solid var(--border);border-radius:10px;cursor:pointer;margin-left:.5rem}
+.nav-toggle span{display:block;width:1.15rem;height:2px;border-radius:2px;background:var(--text);transition:transform .3s}
+.nav-toggle[aria-expanded="true"] span:first-child{transform:translateY(3px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3px) rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(3.8rem,9vw,6.5rem) clamp(3rem,7vw,5rem)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:clamp(2rem,5vw,3.5rem);align-items:center}
+.kicker{display:flex;align-items:center;gap:.65rem;margin:0 0 .8rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.kicker::before{content:"";width:2.2rem;height:1px;background:var(--accent);flex:none}
+h1{font-size:clamp(2.05rem,5.5vw,3.35rem);font-weight:800}
+h1 .line{display:block}
+.grad{background:linear-gradient(90deg,var(--accent),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero-sub{margin:1.15rem 0 0;color:var(--muted);font-size:clamp(1rem,2vw,1.12rem);max-width:56ch}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.9rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.88rem;font-weight:600;text-decoration:none;padding:.78rem 1.3rem;border-radius:10px;transition:transform .2s,box-shadow .2s,border-color .2s,color .2s}
+.btn-primary{background:var(--accent);color:#03242c}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(34,211,238,.28)}
+.btn-ghost{border:1px solid var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem 2.2rem;margin-top:2.4rem}
+.stat{display:flex;flex-direction:column;gap:.1rem}
+.stat b{font-family:var(--mono);font-size:1.4rem;color:var(--accent);line-height:1.1}
+.stat span{font-family:var(--mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- terminal card ---------- */
+.terminal{background:#0b1120;border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 24px 60px rgba(2,6,23,.55);overflow:hidden;font-family:var(--mono);font-size:.85rem}
+.terminal-bar{display:flex;align-items:center;gap:.45rem;padding:.72rem .95rem;border-bottom:1px solid var(--border)}
+.terminal-bar i{width:.72rem;height:.72rem;border-radius:50%}
+.terminal-bar i:nth-child(1){background:#f87171}
+.terminal-bar i:nth-child(2){background:#fbbf24}
+.terminal-bar i:nth-child(3){background:#34d399}
+.terminal-bar .t-title{margin-left:auto;color:var(--muted);font-size:.72rem;letter-spacing:.05em}
+.terminal-body{padding:1.05rem 1.15rem 1.2rem;line-height:1.85;white-space:pre-wrap;word-break:break-word;color:#9db1cf}
+.t-p{color:var(--green)}
+.t-c{color:var(--text)}
+.cursor{display:inline-block;width:.55em;height:1.05em;vertical-align:text-bottom;background:var(--accent);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- section headers ---------- */
+.section-head{margin-bottom:clamp(1.8rem,4vw,2.6rem)}
+.section-head h2{font-size:clamp(1.55rem,4vw,2.15rem);font-weight:800;margin:.15rem 0 .7rem}
+.lead{color:var(--muted);max-width:64ch;margin:0;font-size:1.02rem}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:start}
+.about-text p{color:var(--muted)}
+.about-text strong{color:var(--text);font-weight:600}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.facts li{display:flex;flex-direction:column;gap:.2rem;padding:.9rem 1.05rem;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.facts .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.facts .v{font-weight:600;font-size:.93rem}
+
+/* ---------- skills ---------- */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.25rem}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.45rem;transition:transform .25s,border-color .25s}
+.skill-card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.4)}
+.skill-card h3{display:flex;align-items:center;gap:.6rem;font-size:1.03rem;margin-bottom:.95rem}
+.skill-card .ico{font-size:1.25rem;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:0;padding:0}
+.chip{font-family:var(--mono);font-size:.73rem;color:var(--muted);padding:.3rem .62rem;border:1px solid var(--border);border-radius:999px;background:rgba(148,163,184,.05)}
+
+/* ---------- projects ---------- */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.project{display:flex;flex-direction:column;gap:.95rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.55rem;transition:transform .25s,border-color .25s}
+.project:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.4)}
+.project-top{display:flex;align-items:flex-start;gap:.95rem}
+.project-icon{flex:none;display:grid;place-items:center;width:2.7rem;height:2.7rem;font-size:1.3rem;background:var(--accent-soft);border:1px solid rgba(34,211,238,.28);border-radius:11px}
+.project-head{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .7rem;flex:1;min-width:0}
+.project-head h3{font-size:1.1rem}
+.role-meta{margin:.2rem 0 0;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.role-points{margin:0 0 .2rem;padding-left:1.15rem;color:var(--muted);font-size:.88rem;line-height:1.55;display:grid;gap:.4rem}
+.role-points strong{color:var(--text);font-weight:600}
+.badge{flex:none;margin-left:auto;font-family:var(--mono);font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;padding:.24rem .6rem;border-radius:999px;white-space:nowrap}
+.badge.done{color:var(--green);background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.32)}
+.badge.ongoing{color:var(--amber);background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.32)}
+.project>p{margin:0;color:var(--muted);font-size:.94rem}
+.learned{margin-top:auto;border-left:3px solid var(--accent);background:rgba(34,211,238,.06);border-radius:0 10px 10px 0;padding:.75rem .95rem;font-size:.87rem;color:var(--text)}
+.learned b{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem}
+
+/* ---------- learning ---------- */
+.learning-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.3rem;align-items:start}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem}
+.panel>h3{font-size:1.05rem;margin-bottom:1.3rem;display:flex;align-items:center;gap:.55rem}
+.learn-item{margin-bottom:1.45rem}
+.learn-item:last-child{margin-bottom:0}
+.learn-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.learn-row h4{font-size:.98rem}
+.learn-row .pct{flex:none;font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+.bar{height:.5rem;background:rgba(148,163,184,.13);border-radius:999px;margin-top:.55rem;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--green));transition:width 1.1s ease}
+.learn-item p{margin:.55rem 0 0;color:var(--muted);font-size:.87rem}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:flex;gap:.9rem;padding:.85rem 0;border-bottom:1px dashed var(--border)}
+.log li:last-child{border-bottom:0;padding-bottom:0}
+.log time{flex:none;font-family:var(--mono);font-size:.73rem;color:var(--accent);padding-top:.22rem}
+.log p{margin:0;color:var(--muted);font-size:.88rem}
+.log strong{color:var(--text);font-weight:600}
+.log a{color:var(--accent);text-decoration:none;border-bottom:1px dashed rgba(34,211,238,.5)}
+.log a:hover{border-bottom-style:solid}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.1rem;margin-top:1.3rem}
+.step{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.3rem}
+.step::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--green))}
+.step .phase{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.step h3{margin:.4rem 0 .45rem;font-size:1.02rem}
+.step p{margin:0;color:var(--muted);font-size:.86rem}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;margin-top:2rem}
+.contact-card{display:flex;align-items:center;gap:.95rem;padding:1.1rem 1.2rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;color:var(--text);transition:transform .22s,border-color .22s}
+.contact-card:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.45)}
+.contact-card .ic{flex:none;font-size:1.35rem}
+.cc-body{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.cc-body small{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cc-body .val{font-weight:600;font-size:.93rem;word-break:break-all}
+
+/* ---------- footer ---------- */
+.site-footer{border-top:1px solid var(--border);padding:2.3rem 0 2.7rem;color:var(--muted);font-size:.86rem}
+.foot-row{display:flex;flex-wrap:wrap;gap:.9rem 2rem;justify-content:space-between;align-items:center}
+.foot-mono{font-family:var(--mono);font-size:.74rem}
+.foot-link{font-family:var(--mono);font-size:.78rem;color:var(--accent);text-decoration:none;border-bottom:1px dashed rgba(34,211,238,.5);padding-bottom:.1rem}
+.foot-link:hover{border-bottom-style:solid}
+
+/* ---------- placeholder + motion ---------- */
+.ph{border-bottom:2px dashed rgba(34,211,238,.55);background:rgba(34,211,238,.07);border-radius:4px;padding:0 .18em}
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.visible{opacity:1;transform:none}
+.card-grid>.reveal:nth-child(2),.projects-grid>.reveal:nth-child(2),.contact-grid>.reveal:nth-child(2),.path>.reveal:nth-child(2){transition-delay:.08s}
+.card-grid>.reveal:nth-child(3),.projects-grid>.reveal:nth-child(3),.contact-grid>.reveal:nth-child(3),.path>.reveal:nth-child(3){transition-delay:.16s}
+.card-grid>.reveal:nth-child(4),.projects-grid>.reveal:nth-child(4){transition-delay:.24s}
+.projects-grid>.reveal:nth-child(5){transition-delay:.08s}
+.projects-grid>.reveal:nth-child(6){transition-delay:.16s}
+
+@media (max-width:640px){
+  .nav-toggle{display:flex}
+  .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:.2rem;background:rgba(10,15,28,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);box-shadow:0 22px 44px rgba(2,6,23,.55);padding:.85rem clamp(1rem,4vw,2rem) 1.15rem;opacity:0;visibility:hidden;transform:translateY(-10px);pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s}
+  .nav-links.open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+  .nav-links a{padding:.72rem .8rem;font-size:.85rem}
+}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .learning-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .bar-fill{transition:none}
+  .brand .dot,.cursor{animation:none}
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="container nav-wrap">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span><span>enoch.noc</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navMenu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Experience</a></li>
+        <li><a href="#learning">Learning</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home" aria-label="Introduction">
+    <div class="container hero-grid">
+      <div>
+        <p class="kicker">Networking portfolio</p>
+        <h1>
+          <span class="line">Hi, I'm Enoch Daniel Kanwai.</span>
+          <span class="line grad">I keep multi-site networks online — from first alert to final fix.</span>
+        </h1>
+        <p class="hero-sub">I'm a Network Operations (NOC) Engineer based in Abuja, Nigeria. I keep ISP infrastructure healthy across multiple sites — 24/7 monitoring with Zabbix, UISP and UniFi, BGP/OSPF routing, and GPON provisioning — backed by a security operations background that adds incident-response discipline to reliability work.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#projects">View my work</a>
+          <a class="btn btn-ghost" href="#learning">What I'm learning</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>24/7</b><span>monitoring coverage</span></div>
+          <div class="stat"><b>2</b><span>cities — Abuja &amp; Lagos</span></div>
+          <div class="stat"><b>3</b><span>roles — NOC · SOC · intern</span></div>
+          <div class="stat"><b>4.82</b><span>First-class CGPA</span></div>
+        </div>
+      </div>
+      <div class="terminal" aria-hidden="true">
+        <div class="terminal-bar"><i></i><i></i><i></i><span class="t-title">noc — zabbix</span></div>
+        <div class="terminal-body"><span class="t-p">enoch@noc:~$</span> <span class="t-c">whoami</span>
+noc_engineer @ dotmac
+<span class="t-p">enoch@noc:~$</span> <span class="t-c">mon --status</span>
+abuja ✓   lagos ✓   24/7
+<span class="t-p">enoch@noc:~$</span> <span class="t-c">show bgp summary</span>
+eBGP ✓   iBGP ✓   OSPF ✓
+<span class="t-p">enoch@noc:~$</span> <span class="t-c">cat stack.txt</span>
+zabbix · uisp · unifi · proxmox
+<span class="t-p">enoch@noc:~$</span> <span class="cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">01 · about</p>
+        <h2>About me</h2>
+        <p class="lead">A NOC Engineer keeping ISP infrastructure online across Abuja and Lagos — with a security operations background that makes reliability second nature.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I'm Enoch Daniel Kanwai, a Network Operations Engineer at Dotmac Technologies in Abuja. My day job is keeping an ISP's core infrastructure and base stations healthy across two cities — watching the network in real time with <strong>Zabbix, UISP and UniFi</strong>, catching faults early, and seeing every incident through from first alert to final fix.</p>
+          <p>On the routing side I configure and manage <strong>eBGP/iBGP and OSPF</strong> across the production network, including peering arrangements and IXP connectivity. I provision ONU/ONT devices over <strong>GPON</strong> with SmartOLT and UISP, run virtual machines on Proxmox VE, and maintain the documentation that keeps a multi-site network manageable — topologies, configuration templates and incident logs.</p>
+          <p>I came to network operations through security: a First Class BSc in Cybersecurity, a SOC L1 role at Shieldforce, and an internship at Galaxy Backbone. That background shows up in how I work — <strong>monitor everything, document every change, and treat uptime as a discipline</strong> rather than a lucky streak.</p>
+        </div>
+        <ul class="facts reveal">
+          <li><span class="k">📍 Location</span><span class="v">Abuja, Nigeria</span></li>
+          <li><span class="k">💼 Current role</span><span class="v">NOC Engineer · Dotmac Technologies</span></li>
+          <li><span class="k">🎓 Education</span><span class="v">BSc Cybersecurity · First Class (4.82/5.00)</span></li>
+          <li><span class="k">🛰️ Focus</span><span class="v">multi-site ISP operations · reliability</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">02 · skills</p>
+        <h2>What I work with</h2>
+        <p class="lead">The stack I run daily — network operations, routing, security work and the platforms around them.</p>
+      </div>
+      <div class="card-grid">
+        <article class="skill-card reveal">
+          <h3><span class="ico" aria-hidden="true">📡</span>Network Operations &amp; Monitoring</h3>
+          <ul class="chips">
+            <li class="chip">Zabbix</li>
+            <li class="chip">UISP</li>
+            <li class="chip">UniFi</li>
+            <li class="chip">SmartOLT</li>
+            <li class="chip">24/7 monitoring</li>
+            <li class="chip">Incident escalation</li>
+            <li class="chip">Fault detection</li>
+            <li class="chip">Network documentation</li>
+          </ul>
+        </article>
+        <article class="skill-card reveal">
+          <h3><span class="ico" aria-hidden="true">🧭</span>Routing &amp; Infrastructure</h3>
+          <ul class="chips">
+            <li class="chip">eBGP / iBGP</li>
+            <li class="chip">OSPF</li>
+            <li class="chip">Peering &amp; IXP</li>
+            <li class="chip">GPON / OLT</li>
+            <li class="chip">MikroTik</li>
+            <li class="chip">Ubiquiti Networks</li>
+            <li class="chip">Proxmox VE</li>
+            <li class="chip">Packet Tracer</li>
+          </ul>
+        </article>
+        <article class="skill-card reveal">
+          <h3><span class="ico" aria-hidden="true">🛡️</span>Security Operations</h3>
+          <ul class="chips">
+            <li class="chip">Security event monitoring</li>
+            <li class="chip">Alert triage &amp; escalation</li>
+            <li class="chip">Incident investigation</li>
+            <li class="chip">Threat intelligence analysis</li>
+            <li class="chip">Vulnerability management</li>
+            <li class="chip">Patch management</li>
+            <li class="chip">Backup &amp; disaster recovery</li>
+            <li class="chip">System hardening</li>
+          </ul>
+        </article>
+        <article class="skill-card reveal">
+          <h3><span class="ico" aria-hidden="true">🧰</span>Tools &amp; Platforms</h3>
+          <ul class="chips">
+            <li class="chip">Acronis Cyber Protect</li>
+            <li class="chip">Splynx</li>
+            <li class="chip">Microsoft 365</li>
+            <li class="chip">Nextcloud</li>
+            <li class="chip">ManageEngine VMP</li>
+            <li class="chip">Huawei Cloud</li>
+            <li class="chip">Commvault</li>
+            <li class="chip">Zadara</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">03 · experience</p>
+        <h2>Things I've worked on</h2>
+        <p class="lead">Roles where I've kept networks and security operations running — currently on a multi-site ISP network covering Abuja and Lagos.</p>
+      </div>
+      <div class="projects-grid">
+
+        <article class="project reveal">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true">🛰️</span>
+            <div>
+              <div class="project-head">
+                <h3>NOC Engineer</h3>
+                <span class="badge ongoing">Current</span>
+              </div>
+              <p class="role-meta">Dotmac Technologies · Abuja, Nigeria — 04/2025 – Present</p>
+            </div>
+          </div>
+          <p>Keep the ISP's core infrastructure and base stations online across Abuja and Lagos with 24/7 real-time monitoring, rapid fault detection and coordinated escalation.</p>
+          <ul class="role-points">
+            <li>Configure and manage <strong>eBGP/iBGP and OSPF</strong> routing across production infrastructure, including peering arrangements and IXP connectivity, keeping multi-site routing and traffic exchange stable.</li>
+            <li>Provision ONU/ONT devices over <strong>GPON</strong> on OLT switches and routers using SmartOLT and UISP for stable client connectivity.</li>
+            <li>Create and manage virtual machines on <strong>Proxmox VE</strong>; simulate and test topologies in Cisco Packet Tracer.</li>
+            <li>Contribute to internal documentation — topologies, configuration templates, incident logs — and run customer and network management through Splynx, ERP systems and Nextcloud.</li>
+          </ul>
+          <ul class="chips">
+            <li class="chip">Zabbix</li><li class="chip">UISP</li><li class="chip">UniFi</li><li class="chip">BGP</li><li class="chip">OSPF</li><li class="chip">GPON/OLT</li><li class="chip">Proxmox VE</li><li class="chip">Splynx</li>
+          </ul>
+          <p class="learned"><b>Takeaway</b>Reliability is a discipline: monitor everything, document every change, escalate fast and cleanly.</p>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true">🛡️</span>
+            <div>
+              <div class="project-head">
+                <h3>SOC L1 Analyst</h3>
+                <span class="badge done">Completed</span>
+              </div>
+              <p class="role-meta">Shieldforce Corporation · Boston, MA — 05/2025 – 05/2026</p>
+            </div>
+          </div>
+          <p>First line of security operations: monitored endpoint and server security events and carried every alert from triage to escalation.</p>
+          <ul class="role-points">
+            <li>Monitored endpoint and server security events via <strong>Acronis Cyber Protect</strong> dashboards to detect suspicious activity.</li>
+            <li>Performed <strong>alert triage</strong> and initial incident investigation — malware detections, privilege misuse, suspicious endpoint behavior — filtering false positives before escalation.</li>
+            <li>Administered security vetting questionnaires and built tailored solution overviews based on each organization's risk profile.</li>
+            <li>Mapped security solutions to regulatory and operational requirements, and produced daily SOC reports for shift handovers.</li>
+          </ul>
+          <ul class="chips">
+            <li class="chip">Acronis Cyber Protect</li><li class="chip">Alert triage</li><li class="chip">Incident investigation</li><li class="chip">Compliance mapping</li><li class="chip">SOC reporting</li>
+          </ul>
+          <p class="learned"><b>Takeaway</b>Every alert is a story with a timeline — that discipline now carries into every NOC shift.</p>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top">
+            <span class="project-icon" aria-hidden="true">🏛️</span>
+            <div>
+              <div class="project-head">
+                <h3>Cyber Security Intern</h3>
+                <span class="badge done">Completed</span>
+              </div>
+              <p class="role-meta">Galaxy Backbone Limited · Abuja, Nigeria — 07/2023 – 01/2024</p>
+            </div>
+          </div>
+          <p>A hands-on start in enterprise IT operations: backup, disaster recovery and vulnerability management for national-scale infrastructure.</p>
+          <ul class="role-points">
+            <li>Backed up virtual machines and performed disaster recovery using <strong>Huawei Cloud, Galaxy Cloud, Commvault and Zadara</strong>.</li>
+            <li>Monitored virtual machines for potential vulnerabilities with <strong>ManageEngine Vulnerability Manager Plus</strong>.</li>
+            <li>Deployed server patches at scale with <strong>ManageEngine Patch Manager Plus</strong>.</li>
+          </ul>
+          <ul class="chips">
+            <li class="chip">Huawei Cloud</li><li class="chip">Commvault</li><li class="chip">Zadara</li><li class="chip">ManageEngine VMP</li><li class="chip">Patch Manager Plus</li>
+          </ul>
+          <p class="learned"><b>Takeaway</b>Backups you never test are hopes, not plans — DR drills made reliability real for me.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEARNING ============ -->
+  <section id="learning">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">04 · learning</p>
+        <h2>What I'm currently learning</h2>
+        <p class="lead">Learning in public — what I'm studying right now, plus the education and training behind it.</p>
+      </div>
+      <div class="learning-grid">
+        <div class="panel reveal">
+          <h3>📈 Now on my desk</h3>
+          <div class="learn-item">
+            <div class="learn-row"><h4>3MTT Cyber Security — NITDA</h4><span class="pct">in progress</span></div>
+            <p>Ongoing federal training program (2023 – present) focused on network security, threat detection, risk management and practical hands-on labs.</p>
+          </div>
+          <div class="learn-item">
+            <div class="learn-row"><h4>On the job at the NOC</h4><span class="pct">daily</span></div>
+            <p>Production-scale BGP/OSPF routing, GPON/OLT provisioning and multi-site monitoring across Abuja and Lagos — the best lab there is.</p>
+          </div>
+        </div>
+        <div class="panel reveal">
+          <h3>🎓 Education &amp; training</h3>
+          <ul class="log">
+            <li><time datetime="2021-05">2021–24</time><p><strong>BSc Cybersecurity — First Class Honours, CGPA 4.82/5.00.</strong> Air Force Institute of Technology, Kaduna.</p></li>
+            <li><time datetime="2026-04">2026</time><p><strong>Tec4Peace Bootcamp 2026 — UNDP, Thiès, Senegal.</strong> Selected as one of 112 youth leaders from 21 countries; trained in cybersecurity, digital resilience, peacebuilding and digital innovation. <a href="https://www.undp.org/africa/waca/news/tec4peace-bootcamp-2026-empowering-youth-drive-peace-and-digital-resilience-across-west-and-central-africa" target="_blank" rel="noopener">UNDP feature ↗</a></p></li>
+            <li><time datetime="2023-08">2023</time><p><strong>Cisco Cyber Operations Associate (CyOps).</strong> Threat detection, incident response and security monitoring in a SOC environment.</p></li>
+            <li><time datetime="2022-01">2022–23</time><p><strong>IoT Fundamentals: IoT Security.</strong> Cisco Networking Academy / NITDA local academy.</p></li>
+            <li><time datetime="2022-07">2022</time><p><strong>(ISC)² Certified in Cybersecurity (CC) self-paced training.</strong> All five domains completed: security principles, IR/BC/DR, access controls, network security and security operations.</p></li>
+          </ul>
+        </div>
+      </div>
+      <div class="path reveal">
+        <div class="step"><span class="phase">Now</span><h3>3MTT cybersecurity training</h3><p>Network security, threat detection and risk management with hands-on labs.</p></div>
+        <div class="step"><span class="phase">Next</span><h3>(ISC)² CC certification</h3><p>Training's five domains are done — the certification exam is the natural next step.</p></div>
+        <div class="step"><span class="phase">Later</span><h3>Cisco professional track</h3><p>Deepen routing &amp; switching toward CCNA and CCNP level.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">05 · contact</p>
+        <h2>Let's talk networking</h2>
+        <p class="lead">Questions about my work, an opportunity to discuss, or just want to trade NOC war stories? My inbox is open.</p>
+      </div>
+      <div class="contact-grid reveal">
+        <a class="contact-card" href="mailto:enochdaniel496@gmail.com">
+          <span class="ic" aria-hidden="true">✉️</span>
+          <span class="cc-body"><small>Email</small><span class="val">enochdaniel496@gmail.com</span></span>
+        </a>
+        <a class="contact-card" href="tel:+2348105667001">
+          <span class="ic" aria-hidden="true">📞</span>
+          <span class="cc-body"><small>Phone</small><span class="val">+234 810 566 7001</span></span>
+        </a>
+        <a class="contact-card" href="https://linkedin.com/in/enoch-danie-313013213" target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true">💼</span>
+          <span class="cc-body"><small>LinkedIn</small><span class="val">Enoch Daniel</span></span>
+        </a>
+        <a class="contact-card" href="https://github.com/Enochdaniel496" target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true">🐙</span>
+          <span class="cc-body"><small>GitHub</small><span class="val">github.com/Enochdaniel496</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container foot-row">
+    <div>© <span id="year">2026</span> Enoch Daniel Kanwai · Hand-coded HTML, CSS &amp; a pinch of JS — no frameworks, no builders.</div>
+    <a class="foot-link" href="https://github.com/Enochdaniel496/My-Portfolio" target="_blank" rel="noopener">Source on GitHub ↗</a>
+    <div class="foot-mono">// monitors green, packets clean</div>
+  </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+
+  /* header shadow on scroll */
+  var header = document.querySelector('.site-header');
+  function onScroll() { header.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* mobile menu */
+  var toggle = document.querySelector('.nav-toggle');
+  var menu = document.getElementById('navMenu');
+  toggle.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) {
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('open')) {
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+      toggle.focus();
+    }
+  });
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+
+  /* reveal cards on scroll */
+  var reveals = document.querySelectorAll('.reveal');
+  if (hasIO && !reduced) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('visible');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+
+    /* animate progress bars from 0 when they scroll into view */
+    var fills = document.querySelectorAll('.bar-fill');
+    fills.forEach(function (f) { f.style.width = '0%'; });
+    var bio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var fill = en.target;
+        bio.unobserve(fill);
+        var target = fill.getAttribute('data-target') + '%';
+        requestAnimationFrame(function () { fill.style.width = target; });
+      });
+    }, { threshold: 0.35 });
+    fills.forEach(function (f) { bio.observe(f); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  /* highlight the nav link of the section in view */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  var map = {};
+  var sections = [];
+  links.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var sec = document.getElementById(id);
+    if (sec) { map[id] = a; sections.push(sec); }
+  });
+  if (hasIO && sections.length) {
+    var nio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) { a.removeAttribute('aria-current'); });
+        if (map[en.target.id]) map[en.target.id].setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { nio.observe(s); });
+  }
+
+  /* current year in footer */
+  var y = document.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
